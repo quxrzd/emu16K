@@ -24,7 +24,7 @@
 #define MAX_i16 ((1u << 15) - 1)
 #define MAX_i08 ((1u <<  7) - 1)
 
-// these typedefs look better in my opinion:
+// typedefs:
 typedef unsigned char	u08;
 typedef unsigned short	u16;
 typedef unsigned int		u32;
@@ -34,25 +34,36 @@ typedef int					i32;
 typedef bool				bit;
 typedef void				nll;
 
-// helper functions:
-inline u08 bitpos_u08 (u08 byt, u08 loc)
+// helper functions =======================================
+inline bit bitpos_u08 (u08 byt, u08 loc)
 {
    return (byt & (1 << loc));
 }
-inline u16 bitpos_u16 (u16 wrd, u16 loc)
+inline bit bitpos_u16 (u16 wrd, u16 loc)
 {
    return (wrd & (1 << loc));
 }
-inline u32 bitpos_u32 (u32 dwd, u32 loc)
+inline bit bitpos_u32 (u32 dwd, u32 loc)
 {
    return (dwd & (1 << loc));
+}
+inline nll bitset_u08 (u08 &val, u08 loc, bit set)
+{
+   if (set == 1)
+   {
+      val |= (1 << loc);
+   }
+   if (set == 0)
+   {
+      val &= (1 << loc);
+   }
 }
 
 
 // emu16K class definition ================================
 class emu16K
 {
-   private:
+private:
    // rzd16K registers:
    u16 A, B, C, D;
    u32 Y, Z, I, S;
@@ -67,13 +78,12 @@ public:
    {
       status = chkint ();
    }
-   // functions used by the program using emu16K:
+   // use with emu16K:
    nll rst (nll);
    u08 cyc (nll);
-
-   // implemented by the program using emu16K:
    u08 rdb (u32 adr);
    nll wrb (u32 adr, u08 val);
+
 };
 
 #endif

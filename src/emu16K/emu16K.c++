@@ -14,26 +14,26 @@
 
 // definitions & includes =================================
 #include "emu16K.h++"
-
+#include <stdio.h>
 // function implementations ===============================
 // ------ private functions -------------------------------
 u08 emu16K::chkint ()
 {
-   u08 status = 0b0000;
+   u08 status = 0x0000;
 
    if (sizeof (bit) * 8 != 8)
    {
       status = status | (1 << 4);
    }
-   if (sizeof (u08) * 8 != 8)
+   if ((sizeof (u08) * 8 != 8) || (sizeof (i08) * 8 != 8))
    {
       status = status | (1 << 5);
    }
-   if (sizeof (u16) * 8 != 16)
+   if ((sizeof (u16) * 8 != 16) || (sizeof (i16) * 8 != 16))
    {
       status = status | (1 << 6);
    }
-   if (sizeof (u32) * 8 != 32)
+   if ((sizeof (u32) * 8 != 32) || (sizeof (i32) * 8 != 32))
    {
       status = status | (1 << 7);
    }
@@ -54,7 +54,8 @@ nll emu16K::rst ()
       -	an eight-bit flags register: F.
    */
 
-   A = B = C = D = 0x0000;		// 16-bit registers.
-   Y = Z = I = S = 0x000000;	// 24-bit registers.
-   F = 0x00; 						//  8-bit registers.
+   I = (MAX_u24 + 1) & MAX_u24;
+   S = (MAX_u24) & MAX_u24;
+   F = (MAX_u08 + 1) & MAX_u08;
 }
+u08 cyc (nll); // what the fuck?

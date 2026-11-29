@@ -16,49 +16,60 @@
 #include <stdio.h>
 #include "emu16K/emu16K.h++"
 
-u08 men [MAX_u16] = {0x00};
+u08 mem [MAX_u16] = {0x00};
+
+u08 emu16K::rdb (u32 adr)
+{
+   return mem[adr];
+}
+
+nll emu16K::wrb (u32 adr, u08 val)
+{
+   mem[adr] = val;
+}
 
 
 // main function ==========================================
-int main ()
+i32 main ()
 {
-   u08 s;
-   bit c = 0;
+   puts ("## emu16K demo program");
+   puts ("======================\n");
 
-   emu16K rzd16K (s);
-   s = (s >> 4) & 0x0F;
+   u08 status = 0x00; // bit-width checker variable.
 
-   if (bitpos_u08 (s, 0))
+   emu16K rzd16K (status);
+   status = (status >> 4) & 0x0F;
+
+   // assume a relatively modern x86_64 processor:
+   if (bitpos_u08 (status, 0))
    {
       puts ("!! \"bit\": type does not equal 8 bits.");
-      c = 1;
    }
-   if (bitpos_u08 (s, 1))
+   if (bitpos_u08 (status, 1))
    {
       puts ("!! \"u08\": type does not equal 8 bits.");
-      c = 1;
    }
-   if (bitpos_u08 (s, 2))
+   if (bitpos_u08 (status, 2))
    {
       puts ("!! \"u16\": type does not equal 16 bits.");
-      c = 1;
    }
-   if (bitpos_u08 (s, 3))
+   if (bitpos_u08 (status, 3))
    {
       puts ("!! \"u32\": type does not equal 32 bits.");
-      c = 1;
    }
-   if (c != 0)
+   if (status != 0)
    {
-      puts ("++ exiting...");
-      return s;
+      puts ("!! types are not the correct bit widths.");
+      puts ("++ exiting...\n");
+      return status;
+   }
+   else
+   {
+      status = 0;
    }
 
    rzd16K.rst ();
 
-   puts ("## emu16K VALIDATOR PROGRAM");
-   puts ("===========================");
-   puts ("");
 
    return 0;
 }
